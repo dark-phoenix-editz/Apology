@@ -1,0 +1,610 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Do You Remember Us? 💙</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Poppins:wght@300;400;500;600&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    cursor: none;
+}
+
+:root {
+    --light: #dff5ff;
+    --blue: #65caff;
+    --white: #ffffff;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    background:
+        radial-gradient(circle at 15% 20%, #246ba0 0%, transparent 35%),
+        radial-gradient(circle at 85% 70%, #153e78 0%, transparent 40%),
+        linear-gradient(135deg, #020d26, #071d42, #103e70);
+    overflow-x: hidden;
+}
+
+/* BACKGROUND DECORATIONS */
+
+#decorations {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.floating {
+    position: absolute;
+    bottom: -50px;
+    animation: floatUp linear infinite;
+    opacity: .65;
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(0) rotate(0deg);
+    }
+    to {
+        transform: translateY(-120vh) rotate(360deg);
+    }
+}
+
+.sparkle {
+    position: fixed;
+    color: #b9e9ff;
+    animation: sparkle 2s infinite alternate;
+}
+
+@keyframes sparkle {
+    from {
+        opacity: .2;
+        transform: scale(.6);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.4);
+    }
+}
+
+/* MAIN PAGE */
+
+.wrapper {
+    width: 100%;
+    max-width: 1000px;
+    margin: auto;
+    padding: 70px 25px;
+    position: relative;
+    z-index: 2;
+}
+
+/* TOP LABEL */
+
+.top-label {
+    text-align: center;
+    color: #a9ddff;
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+}
+
+.main-title {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 7vw, 70px);
+    font-weight: 600;
+    line-height: 1.2;
+    background: linear-gradient(
+        90deg,
+        #ffffff,
+        #8edaff,
+        #ffffff
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.script-title {
+    display: block;
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(35px, 6vw, 55px);
+    color: #8fd9ff;
+    margin-top: 5px;
+    text-shadow: 0 0 25px #48bfff;
+    text-align: center;
+}
+
+.divider {
+    width: 100px;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #80d8ff,
+        transparent
+    );
+    margin: 28px auto;
+}
+
+/* INTRODUCTION */
+
+.intro {
+    text-align: center;
+    max-width: 700px;
+    margin: auto;
+    font-size: 14px;
+    line-height: 2.2;
+    color: #cceaff;
+    font-weight: 300;
+}
+
+.intro strong {
+    color: white;
+    font-weight: 600;
+}
+
+/* MEMORY CARDS */
+
+.memory-section {
+    margin-top: 65px;
+}
+
+.section-heading {
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 35px;
+    color: #e6f7ff;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.memory-card {
+    padding: 30px 22px;
+    min-height: 230px;
+    text-align: center;
+    border-radius: 22px;
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,.14),
+        rgba(87,179,255,.06)
+    );
+    border: 1px solid rgba(175,225,255,.25);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 10px 35px rgba(0,0,0,.15);
+    transition: .4s;
+}
+
+.memory-card:hover {
+    transform: translateY(-10px);
+    border-color: #8ad9ff;
+    box-shadow: 0 15px 35px #218bd844;
+}
+
+.card-icon {
+    font-size: 38px;
+    margin-bottom: 20px;
+}
+
+.memory-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: #a8e2ff;
+    margin-bottom: 12px;
+}
+
+.memory-card p {
+    color: #d7edff;
+    font-size: 12px;
+    line-height: 1.9;
+    font-weight: 300;
+}
+
+/* EMOTIONAL MESSAGE */
+
+.letter {
+    margin-top: 65px;
+    padding: 45px 35px;
+    text-align: center;
+    border-radius: 25px;
+    background: rgba(105,185,255,.09);
+    border: 1px solid rgba(166,221,255,.3);
+    box-shadow: 0 0 45px rgba(66,167,255,.08);
+}
+
+.letter h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    margin-bottom: 25px;
+    color: #b9e8ff;
+}
+
+.letter p {
+    font-size: 14px;
+    color: #d9efff;
+    line-height: 2.2;
+    font-weight: 300;
+}
+
+.letter .signature {
+    display: block;
+    margin-top: 25px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 34px;
+    color: #a2e1ff;
+}
+
+/* BOTTOM SECTION */
+
+.bottom {
+    text-align: center;
+    margin-top: 65px;
+}
+
+.bottom p {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: #dff5ff;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.next-btn {
+    padding: 16px 35px;
+    border-radius: 50px;
+    border: 1px solid #b6e9ff;
+    background: linear-gradient(90deg, #dff6ff, #8bd8ff);
+    color: #07305b;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    box-shadow: 0 0 25px #3caaff66;
+    transition: .4s;
+}
+
+.next-btn:hover {
+    transform: scale(1.07);
+    box-shadow: 0 0 40px #53c4ff;
+}
+
+.footer {
+    margin-top: 45px;
+    text-align: center;
+    font-size: 11px;
+    color: #8cbddd;
+    letter-spacing: 2px;
+}
+
+/* CUSTOM CURSOR */
+
+.custom-cursor {
+    width: 17px;
+    height: 17px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: white;
+    border: 3px solid #74d3ff;
+    border-radius: 50%;
+    box-shadow: 0 0 15px #54c6ff;
+    pointer-events: none;
+    z-index: 99999;
+    transform: translate(-50%, -50%);
+}
+
+@media (hover:none) {
+    * {
+        cursor: auto;
+    }
+
+    .custom-cursor {
+        display: none;
+    }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width:700px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .wrapper {
+        padding: 50px 18px;
+    }
+
+    .letter {
+        padding: 35px 22px;
+    }
+
+    .letter h2 {
+        font-size: 26px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="decorations"></div>
+
+<main class="wrapper">
+
+    <div class="top-label">
+        ✦ A LITTLE JOURNEY THROUGH US ✦
+    </div>
+
+    <h1 class="main-title">
+        Do You Remember
+    </h1>
+
+    <div class="script-title">
+        The Little Things?
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="intro">
+
+        Sometimes I sit quietly and think about us.
+
+        <br><br>
+
+        Not just about the difficult moments,
+        but about all those little things that
+        made our journey <strong>special.</strong>
+
+        <br><br>
+
+        The conversations, the laughter,
+        the silly moments and the memories
+        that still mean so much to me.
+
+        <br><br>
+
+        I don't want one difficult chapter
+        to erase the value of everything
+        beautiful we've shared. 💙
+
+    </div>
+
+
+    <!-- MEMORY CARDS -->
+
+    <section class="memory-section">
+
+        <h2 class="section-heading">
+            Little Things, Big Feelings ✨
+        </h2>
+
+        <div class="cards">
+
+            <div class="memory-card">
+                <div class="card-icon">💬</div>
+
+                <h3>Our Conversations</h3>
+
+                <p>
+                    Those random talks that somehow
+                    became the best part of my day.
+                    Even ordinary conversations
+                    felt special.
+                </p>
+            </div>
+
+            <div class="memory-card">
+                <div class="card-icon">🦋</div>
+
+                <h3>Our Little Moments</h3>
+
+                <p>
+                    The silly jokes, unexpected smiles
+                    and those tiny moments that
+                    made ordinary days beautiful.
+                </p>
+            </div>
+
+            <div class="memory-card">
+                <div class="card-icon">🌙</div>
+
+                <h3>Our Memories</h3>
+
+                <p>
+                    Every memory has its own place.
+                    I may not remember every detail,
+                    but I remember how special
+                    those moments felt.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- EMOTIONAL LETTER -->
+
+    <section class="letter">
+
+        <h2>Something From My Heart...</h2>
+
+        <p>
+
+            I know things aren't perfect between us
+            right now.
+
+            <br><br>
+
+            Maybe I didn't understand your feelings
+            properly. Maybe my words or actions
+            made you feel something I never wanted
+            you to feel.
+
+            <br><br>
+
+            But I don't want to hide behind excuses.
+
+            <br><br>
+
+            I want to understand where I went wrong,
+            listen to what you have to say,
+            and show you through my actions
+            that I can do better.
+
+            <br><br>
+
+            You deserve to feel heard, respected
+            and valued.
+
+            <br><br>
+
+            <strong>
+                I'm not asking for a perfect relationship.
+                I just want us to keep choosing honesty,
+                patience and understanding.
+            </strong>
+
+        </p>
+
+        <span class="signature">
+            With all my heart... 💙
+        </span>
+
+    </section>
+
+
+    <!-- NEXT PAGE -->
+
+    <section class="bottom">
+
+        <p>
+            Our story means more to me<br>
+            than one difficult moment.
+        </p>
+
+        <button class="next-btn"
+        onclick="location.href='page4.html'">
+
+            TURN THE PAGE ♡ →
+
+        </button>
+
+    </section>
+
+    <div class="footer">
+        MADE WITH LOVE · JUST FOR YOU 💙
+    </div>
+
+</main>
+
+
+<script>
+
+/* FLOATING DECORATIONS */
+
+const decorations = document.getElementById("decorations");
+
+const items = [
+    "💙", "🦋", "✨", "♡", "✦", "☁️", "💫"
+];
+
+for(let i = 0; i < 35; i++) {
+
+    const element = document.createElement("div");
+
+    element.className = "floating";
+
+    element.textContent =
+        items[Math.floor(Math.random() * items.length)];
+
+    element.style.left = Math.random() * 100 + "%";
+
+    element.style.animationDuration =
+        (7 + Math.random() * 12) + "s";
+
+    element.style.animationDelay =
+        Math.random() * 10 + "s";
+
+    element.style.fontSize =
+        (12 + Math.random() * 18) + "px";
+
+    decorations.appendChild(element);
+}
+
+
+/* SPARKLES */
+
+for(let i = 0; i < 18; i++) {
+
+    const star = document.createElement("div");
+
+    star.className = "sparkle";
+
+    star.textContent = "✦";
+
+    star.style.left = Math.random() * 100 + "%";
+
+    star.style.top = Math.random() * 100 + "%";
+
+    star.style.animationDelay =
+        Math.random() * 3 + "s";
+
+    decorations.appendChild(star);
+}
+
+
+/* SMOOTH CURSOR */
+
+if(window.matchMedia("(hover: hover)").matches) {
+
+    const cursor = document.createElement("div");
+
+    cursor.className = "custom-cursor";
+
+    document.body.appendChild(cursor);
+
+    let x = 0, y = 0, cx = 0, cy = 0;
+
+    document.addEventListener("mousemove", e => {
+        x = e.clientX;
+        y = e.clientY;
+    });
+
+    function moveCursor() {
+
+        cx += (x - cx) * .2;
+        cy += (y - cy) * .2;
+
+        cursor.style.left = cx + "px";
+        cursor.style.top = cy + "px";
+
+        requestAnimationFrame(moveCursor);
+    }
+
+    moveCursor();
+}
+
+</script>
+
+</body>
+</html>
