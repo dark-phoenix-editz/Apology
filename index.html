@@ -1,149 +1,237 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#6c9cff" />
-  <title>A Little Space for Us 💙</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
-  <style>
-    :root{--ink:#17366c;--blue:#3979ed;--pale:#eaf3ff;--white:#fff}
-    *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;font-family:'DM Sans',sans-serif;color:var(--ink);background:linear-gradient(135deg,#dff0ff 0%,#a9caff 42%,#d9caff 100%);overflow-x:hidden}
-    body:before,body:after{content:"";position:fixed;border-radius:50%;filter:blur(2px);z-index:-1;opacity:.55}
-    body:before{width:370px;height:370px;background:#fff;top:-130px;left:-100px}
-    body:after{width:440px;height:440px;background:#7db7ff;right:-180px;bottom:-200px}
-    .float{position:fixed;z-index:-1;opacity:.6;animation:drift 8s ease-in-out infinite;user-select:none}
-    .f1{top:12%;left:8%;font-size:35px}.f2{top:22%;right:10%;font-size:28px;animation-delay:-2s}.f3{bottom:15%;left:13%;font-size:30px;animation-delay:-4s}.f4{bottom:22%;right:9%;font-size:38px;animation-delay:-1s}
-    @keyframes drift{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-18px) rotate(8deg)}}
-    .page{min-height:100vh;display:grid;place-items:center;padding:28px 16px}
-    .card{width:min(100%,460px);position:relative;padding:42px 38px 34px;background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.9);border-radius:30px;box-shadow:0 24px 70px rgba(39,83,160,.2);backdrop-filter:blur(16px);text-align:center}
-    .sticker{width:76px;height:76px;margin:-4px auto 17px;display:grid;place-items:center;border-radius:25px;background:linear-gradient(145deg,#d9eaff,#fff);font-size:37px;box-shadow:inset 0 2px 8px #fff,0 9px 22px #7ba8e744;transform:rotate(-7deg)}
-    .eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:800;color:#6592d9;margin:0 0 12px}
-    h1{font-family:'Pacifico',cursive;font-size:clamp(30px,7vw,40px);line-height:1.25;font-weight:400;margin:0 0 12px;color:#285bb2}
-    .intro{font-size:14px;line-height:1.75;color:#637da7;margin:0 auto 27px;max-width:320px}
-    .field{text-align:left;margin:15px 0}
-    label{display:block;font-size:12px;font-weight:800;color:#5474a8;margin:0 0 8px 5px}
-    input{width:100%;height:52px;border:1.5px solid #d8e6fb;border-radius:15px;padding:0 16px;background:rgba(255,255,255,.85);font:500 14px 'DM Sans',sans-serif;color:#244a88;outline:none;transition:.2s}
-    input:focus{border-color:#6d9ff5;box-shadow:0 0 0 4px #6d9ff522}
-    input::placeholder{color:#a1b5d4}
-    button{width:100%;height:54px;border:0;border-radius:16px;margin-top:12px;background:linear-gradient(100deg,#4387f5,#716be9);color:#fff;font:800 15px 'DM Sans',sans-serif;letter-spacing:.2px;cursor:pointer;box-shadow:0 12px 24px #557eea44;transition:transform .2s,box-shadow .2s}
-    button:hover{transform:translateY(-3px);box-shadow:0 16px 28px #557eea55}button:active{transform:scale(.98)}
-    .hint{font-size:11px;color:#8aa0c2;margin:17px 0 0}
-    .message{min-height:20px;font-size:12px;color:#d05c83;margin:9px 0 -2px}
-    .footer{font-size:11px;color:#7190bd;margin-top:25px}
-    .welcome{display:none;animation:pop .5s ease both}.welcome.show{display:block}
-    @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
-    .welcome h2{font-family:'Pacifico',cursive;font-size:30px;font-weight:400;color:#285bb2;margin:8px 0 12px}
-    .welcome p{font-size:14px;line-height:1.8;color:#637da7}
-    .tiny-heart{color:#ef83a8}
-    /* Custom blue cursor: desktop / mouse devices only */
-    @media (pointer:fine) {
-      body, body * { cursor:none !important; }
-      .cursor-orb{position:fixed;left:0;top:0;width:34px;height:34px;border:1.5px solid rgba(42,112,239,.75);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);background:rgba(115,170,255,.12);box-shadow:0 0 18px rgba(54,127,255,.35),inset 0 0 10px rgba(255,255,255,.55);transition:width .18s,height .18s,background .18s,border-color .18s;will-change:left,top}
-      .cursor-orb:after{content:"";position:absolute;width:6px;height:6px;border-radius:50%;background:#3979ed;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 0 9px #3979ed}
-      .cursor-orb.hover{width:49px;height:49px;background:rgba(87,150,255,.2);border-color:#286be0}
-      .cursor-spark{position:fixed;pointer-events:none;z-index:9998;color:#fff;font-size:13px;text-shadow:0 0 8px #3979ed;animation:sparkFade .65s ease-out forwards}
-      .cursor-heart{position:fixed;pointer-events:none;z-index:9998;font-size:16px;animation:heartPop .8s ease-out forwards;filter:drop-shadow(0 2px 5px #4b8ef477)}
-    }
-    @keyframes sparkFade{0%{opacity:1;transform:translate(-50%,-50%) scale(.6) rotate(0)}100%{opacity:0;transform:translate(-50%,-25px) scale(1.5) rotate(70deg)}}
-    @keyframes heartPop{0%{opacity:1;transform:translate(-50%,-50%) scale(.5)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.35) rotate(18deg)}}
-    @media(max-width:420px){.card{padding:34px 24px 28px;border-radius:25px}.f1{left:3%}.f2{right:3%}}
-    @media (pointer:coarse){.cursor-orb{display:none}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Space for Us 💙</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    cursor: none;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #d9edff, #a7d5ff, #e5f4ff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: #24496e;
+}
+
+.cursor {
+    position: fixed;
+    width: 18px;
+    height: 18px;
+    border: 2px solid #328de0;
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 9999;
+}
+
+.cursor-dot {
+    position: fixed;
+    width: 5px;
+    height: 5px;
+    background: #2479c9;
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 9999;
+}
+
+.floating {
+    position: absolute;
+    font-size: 25px;
+    opacity: 0.55;
+    animation: float 7s infinite ease-in-out;
+    pointer-events: none;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-35px) rotate(15deg); }
+}
+
+.card {
+    position: relative;
+    z-index: 2;
+    width: min(90%, 420px);
+    padding: 45px 32px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.8);
+    border-radius: 28px;
+    background: rgba(255,255,255,0.55);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 20px 60px rgba(45,110,170,0.2);
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.heart {
+    font-size: 55px;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+h1 {
+    font-size: 29px;
+    margin: 15px 0 10px;
+    color: #2369a7;
+}
+
+.subtitle {
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 28px;
+    color: #587c9d;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    margin: 9px 0;
+    border: 1px solid #c3e0fa;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.8);
+    outline: none;
+    font-size: 15px;
+    color: #24547e;
+    cursor: text;
+}
+
+input:focus {
+    border-color: #4b9de5;
+    box-shadow: 0 0 12px #a9d8ff;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 18px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #398edb, #72baff);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    box-shadow: 0 8px 20px rgba(50,130,210,0.25);
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(50,130,210,0.35);
+}
+
+.footer {
+    margin-top: 25px;
+    font-size: 12px;
+    color: #7294b2;
+}
+
+@media (pointer: coarse) {
+    * { cursor: auto; }
+    .cursor, .cursor-dot { display: none; }
+}
+</style>
 </head>
+
 <body>
-  <div class="cursor-orb" id="cursorOrb" aria-hidden="true"></div>
-  <span class="float f1">☁️</span><span class="float f2">💙</span><span class="float f3">✨</span><span class="float f4">🦋</span>
-  <main class="page">
-    <section class="card" aria-label="Welcome login">
-      <div id="loginView">
-        <div class="sticker">💌</div>
-        <p class="eyebrow">a tiny website made with love</p>
-        <h1>A Little Space<br>For Us</h1>
-        <p class="intro">Some things are easier to say when the heart gets its own little corner. This one is just for us. 💙</p>
-        <form id="loginForm">
-          <div class="field">
-            <label for="yourName">WHAT SHOULD I CALL YOU?</label>
-            <input id="yourName" type="text" placeholder="Your cute name..." autocomplete="given-name" required />
-          </div>
-          <div class="field">
-            <label for="secretWord">OUR LITTLE SECRET WORD</label>
-            <input id="secretWord" type="password" placeholder="Type any special word..." required />
-          </div>
-          <p class="message" id="error" aria-live="polite"></p>
-          <button type="submit">Open your little surprise <span aria-hidden="true">♡</span></button>
-        </form>
-        <p class="hint">No pressure. Just a little page from my heart.</p>
-      </div>
-      <div class="welcome" id="welcomeView" aria-live="polite">
-        <div class="sticker">🦋</div>
-        <p class="eyebrow">you made it!</p>
-        <h2 id="welcomeTitle">Hey, you 💙</h2>
-        <p>This little space is ready for you. There are a few things I want to tell you, one page at a time.</p>
-        <p>For now, take a tiny breath. <span class="tiny-heart">♥</span></p>
-        <button type="button" onclick="location.reload()">Back to the beginning ↺</button>
-      </div>
-      <div class="footer">made with a little courage & lots of blue hearts <span class="tiny-heart">♥</span></div>
-    </section>
-  </main>
-  <script>
-    // Custom cursor trail and click hearts (mouse devices only).
-    const cursorOrb = document.getElementById('cursorOrb');
-    if (window.matchMedia('(pointer:fine)').matches && cursorOrb) {
-      let lastSpark = 0;
-      document.addEventListener('pointermove', (event) => {
-        cursorOrb.style.left = event.clientX + 'px';
-        cursorOrb.style.top = event.clientY + 'px';
-        const now = performance.now();
-        if (now - lastSpark > 42) {
-          lastSpark = now;
-          const spark = document.createElement('span');
-          spark.className = 'cursor-spark';
-          spark.textContent = Math.random() > .5 ? '✦' : '·';
-          spark.style.left = event.clientX + 'px';
-          spark.style.top = event.clientY + 'px';
-          document.body.appendChild(spark);
-          setTimeout(() => spark.remove(), 700);
-        }
-      });
-      document.addEventListener('pointerover', (event) => {
-        if (event.target.closest('button, input, a, label')) cursorOrb.classList.add('hover');
-        else cursorOrb.classList.remove('hover');
-      });
-      document.addEventListener('click', (event) => {
-        for (let i = 0; i < 5; i++) {
-          const heart = document.createElement('span');
-          heart.className = 'cursor-heart';
-          heart.textContent = i % 2 ? '💙' : '♡';
-          heart.style.left = event.clientX + 'px';
-          heart.style.top = event.clientY + 'px';
-          heart.style.setProperty('--dx', (Math.random() * 90 - 45) + 'px');
-          heart.style.setProperty('--dy', (Math.random() * -75 - 15) + 'px');
-          document.body.appendChild(heart);
-          setTimeout(() => heart.remove(), 850);
-        }
-      });
-    }
 
-    // This is a playful front-end welcome screen, not a secure account login.
-    const form = document.getElementById('loginForm');
-    form.addEventListener('submit', function(event){
-    event.preventDefault();
+<div class="cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
 
-    const name = document.getElementById('yourName').value.trim();
-    const secret = document.getElementById('secretWord').value.trim();
-    const error = document.getElementById('error');
+<div class="floating" style="top:10%;left:12%">💙</div>
+<div class="floating" style="top:20%;right:15%;animation-delay:1s">🦋</div>
+<div class="floating" style="bottom:15%;left:18%;animation-delay:2s">♡</div>
+<div class="floating" style="bottom:20%;right:12%;animation-delay:3s">✨</div>
+<div class="floating" style="top:55%;left:5%;animation-delay:1.5s">☁️</div>
+<div class="floating" style="top:65%;right:5%;animation-delay:2.5s">💗</div>
 
-    if(!name || !secret){
-        error.textContent = 'Fill both little boxes first 💙';
+<div class="card">
+    <div class="heart">💙</div>
+
+    <h1>A Little Space for Us</h1>
+
+    <p class="subtitle">
+        Some feelings are difficult to say.<br>
+        So, I made this little place for us. 🥺
+    </p>
+
+    <form id="loginForm">
+        <input
+            type="text"
+            id="name"
+            placeholder="Your beautiful name..."
+            required
+        >
+
+        <input
+            type="password"
+            id="secret"
+            placeholder="Our little secret word..."
+            required
+        >
+
+        <button type="submit">
+            Enter Our Little World 💙
+        </button>
+    </form>
+
+    <p class="footer">
+        Made with a little love and a lot of feelings ♡
+    </p>
+</div>
+
+<script>
+// Custom cursor
+const cursor = document.getElementById("cursor");
+const dot = document.getElementById("cursorDot");
+
+document.addEventListener("mousemove", function(e) {
+    cursor.style.left = e.clientX + "px";
+    cursor.style.top = e.clientY + "px";
+
+    dot.style.left = e.clientX + "px";
+    dot.style.top = e.clientY + "px";
+});
+
+// Login and connect to Page 2
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const secret = document.getElementById("secret").value.trim();
+
+    if (!name || !secret) {
+        alert("Please fill in both fields 💙");
         return;
     }
-    sessionStorage.setItem('girlfriendName', name);
+
+    try {
+        sessionStorage.setItem("girlfriendName", name);
+    } catch (error) {}
+
     window.location.href = "our_little_space_page2.html";
 });
-  </script>
+</script>
+
 </body>
 </html>
