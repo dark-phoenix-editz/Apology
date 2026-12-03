@@ -1,0 +1,1124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Forever A Little Special 💙</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Poppins:wght@300;400;500;600&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    cursor: none;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background: #02091d;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* NEW GALAXY BACKGROUND */
+
+.bg-image {
+    position: fixed;
+    inset: 0;
+    z-index: -5;
+
+    background:
+    url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=2000&q=90")
+    center / cover no-repeat;
+
+    animation: galaxyZoom 30s ease-in-out infinite alternate;
+}
+
+@keyframes galaxyZoom {
+    from {transform: scale(1);}
+    to {transform: scale(1.15);}
+}
+
+/* BLUE GALAXY OVERLAY */
+
+.bg-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: -4;
+
+    background:
+    radial-gradient(
+        ellipse at 50% 30%,
+        rgba(30,112,205,.25),
+        transparent 60%
+    ),
+    linear-gradient(
+        180deg,
+        rgba(1,8,28,.48),
+        rgba(2,13,38,.82),
+        #02091d
+    );
+}
+
+/* AURORA EFFECT */
+
+.aurora {
+    position: fixed;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: .18;
+    pointer-events: none;
+    z-index: -3;
+    animation: auroraMove 12s ease-in-out infinite alternate;
+}
+
+.aurora.one {
+    background: #008cff;
+    top: -200px;
+    left: -150px;
+}
+
+.aurora.two {
+    background: #603bff;
+    right: -200px;
+    bottom: -150px;
+    animation-delay: 3s;
+}
+
+@keyframes auroraMove {
+    from {transform: translate(0,0);}
+    to {transform: translate(100px,80px);}
+}
+
+/* PARTICLE CANVAS */
+
+#particles {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* SHOOTING STARS */
+
+.shooting-star {
+    position: fixed;
+    width: 120px;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #a8e8ff,
+        white,
+        transparent
+    );
+    box-shadow: 0 0 12px #8bdcff;
+    transform: rotate(-35deg);
+    animation: shoot 4s linear infinite;
+    opacity: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+@keyframes shoot {
+    0% {
+        transform: translate(0,0) rotate(-35deg);
+        opacity: 0;
+    }
+    10% {opacity: 1;}
+    40% {opacity: 0;}
+    100% {
+        transform: translate(-450px,350px) rotate(-35deg);
+        opacity: 0;
+    }
+}
+
+/* FLOATING DECORATIONS */
+
+#floating {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.float-item {
+    position: absolute;
+    bottom: -60px;
+    animation: floatUp linear infinite;
+    opacity: .7;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    15% {opacity: .8;}
+    100% {
+        transform: translateY(-115vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* MAIN CONTENT */
+
+.container {
+    max-width: 950px;
+    width: 100%;
+    padding: 75px 22px;
+    margin: auto;
+    position: relative;
+    z-index: 3;
+    text-align: center;
+}
+
+/* HEADER */
+
+.top-tag {
+    font-size: 11px;
+    letter-spacing: 6px;
+    color: #b1e4ff;
+    margin-bottom: 28px;
+}
+
+.main-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px,8vw,85px);
+    font-weight: 600;
+    line-height: 1.2;
+
+    background: linear-gradient(
+        100deg,
+        #ffffff,
+        #9de2ff,
+        #d3c5ff,
+        #ffffff
+    );
+
+    background-size: 200%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+
+    animation: titleGlow 5s linear infinite;
+}
+
+@keyframes titleGlow {
+    to {background-position: 200% center;}
+}
+
+.script {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(38px,7vw,65px);
+    color: #a6e2ff;
+    text-shadow: 0 0 25px #4bbaff;
+    margin-top: 12px;
+}
+
+.divider {
+    width: 120px;
+    height: 2px;
+    margin: 30px auto;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #a1e2ff,
+        transparent
+    );
+}
+
+/* HERO HEART */
+
+.hero-heart {
+    font-size: 85px;
+    margin: 30px 0;
+    display: inline-block;
+    filter: drop-shadow(0 0 25px #4caeff);
+    animation: heartbeat 2s infinite;
+}
+
+@keyframes heartbeat {
+    0%,100% {transform: scale(1);}
+    50% {transform: scale(1.15);}
+}
+
+.subtitle {
+    font-size: 14px;
+    line-height: 2.1;
+    color: #d1eaff;
+    max-width: 650px;
+    margin: auto;
+    font-weight: 300;
+}
+
+/* SPECIAL BOX */
+
+.special-box {
+    margin-top: 65px;
+    padding: 45px 35px;
+    border-radius: 30px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,.13),
+        rgba(48,119,205,.06)
+    );
+
+    border: 1px solid rgba(173,225,255,.32);
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    box-shadow:
+        0 20px 70px rgba(0,0,0,.3),
+        inset 0 0 30px rgba(116,202,255,.05);
+
+    animation: appear 1.5s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.special-box h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: #c5edff;
+    margin-bottom: 22px;
+}
+
+.special-box p {
+    font-size: 14px;
+    color: #dcefff;
+    line-height: 2.3;
+    font-weight: 300;
+}
+
+/* LITTLE REASONS */
+
+.reasons {
+    margin-top: 75px;
+}
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    color: #d7f2ff;
+    margin-bottom: 35px;
+}
+
+.reason-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.reason {
+    padding: 28px 15px;
+    border-radius: 22px;
+    border: 1px solid rgba(173,225,255,.22);
+    background: rgba(88,166,255,.10);
+    backdrop-filter: blur(12px);
+    transition: .4s;
+}
+
+.reason:hover {
+    transform: translateY(-10px);
+    background: rgba(92,171,255,.2);
+    box-shadow: 0 10px 35px #329fff33;
+}
+
+.reason .emoji {
+    font-size: 37px;
+    margin-bottom: 16px;
+}
+
+.reason h3 {
+    font-family: 'Playfair Display', serif;
+    color: #a9e3ff;
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.reason p {
+    color: #d3eaff;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+/* INTERACTIVE SURPRISE */
+
+.surprise {
+    margin-top: 85px;
+}
+
+.surprise h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    color: #e3f5ff;
+    margin-bottom: 18px;
+}
+
+.surprise > p {
+    color: #b9dcf5;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.reveal-btn {
+    margin-top: 30px;
+    padding: 17px 35px;
+    border-radius: 50px;
+    border: 1px solid #c7efff;
+    background: linear-gradient(
+        90deg,
+        #d9f4ff,
+        #8fd8ff
+    );
+    color: #123c67;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 1px;
+    box-shadow: 0 0 30px #55bfff55;
+    transition: .4s;
+}
+
+.reveal-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 45px #58caff;
+}
+
+/* HIDDEN LETTER */
+
+.hidden-letter {
+    display: none;
+    margin: 35px auto 0;
+    max-width: 650px;
+    padding: 35px 25px;
+    border: 1px solid rgba(184,228,255,.35);
+    border-radius: 25px;
+    background: rgba(255,255,255,.12);
+    backdrop-filter: blur(20px);
+    animation: revealLetter 1s ease;
+}
+
+@keyframes revealLetter {
+    from {
+        opacity: 0;
+        transform: scale(.9) translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.hidden-letter h3 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 38px;
+    color: #a9e5ff;
+    margin-bottom: 20px;
+}
+
+.hidden-letter p {
+    font-size: 14px;
+    color: #e6f4ff;
+    line-height: 2.2;
+}
+
+/* FINAL MESSAGE */
+
+.final-section {
+    margin-top: 100px;
+    padding: 50px 20px;
+    border-top: 1px solid rgba(173,225,255,.2);
+    border-bottom: 1px solid rgba(173,225,255,.2);
+}
+
+.final-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px,5vw,48px);
+    line-height: 1.5;
+    color: white;
+}
+
+.final-section .script {
+    margin-top: 20px;
+}
+
+.final-section p {
+    color: #c4e4fa;
+    font-size: 13px;
+    line-height: 2;
+    margin-top: 20px;
+}
+
+/* RESPONSE BUTTON */
+
+.response-btn {
+    margin-top: 35px;
+    padding: 16px 30px;
+    border-radius: 50px;
+    background: rgba(255,255,255,.1);
+    border: 1px solid #b4e9ff;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.response-btn:hover {
+    background: #d8f3ff;
+    color: #113a68;
+    transform: scale(1.06);
+}
+
+.response {
+    display: none;
+    margin-top: 25px;
+    font-family: 'Dancing Script', cursive;
+    color: #b4e9ff;
+    font-size: 30px;
+    animation: appear 1s ease;
+}
+
+/* FOOTER */
+
+.footer {
+    padding: 45px 10px 15px;
+    color: #9dc9e9;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+/* CUSTOM CURSOR */
+
+.custom-cursor {
+    position: fixed;
+    width: 18px;
+    height: 18px;
+    top: 0;
+    left: 0;
+    border: 3px solid #83ddff;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 0 12px #58caff, 0 0 25px #58caff;
+    pointer-events: none;
+    z-index: 99999;
+    transform: translate(-50%,-50%);
+    transition: width .2s, height .2s;
+}
+
+.custom-cursor.hover {
+    width: 34px;
+    height: 34px;
+    background: rgba(255,255,255,.2);
+}
+
+.click-heart {
+    position: fixed;
+    z-index: 99998;
+    pointer-events: none;
+    animation: heartPop 1s forwards;
+}
+
+@keyframes heartPop {
+    from {
+        opacity: 1;
+        transform: translateY(0) scale(.5);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-55px) scale(1.6);
+    }
+}
+
+/* MOBILE */
+
+@media(max-width:650px) {
+
+    .container {
+        padding: 55px 17px;
+    }
+
+    .special-box {
+        padding: 35px 22px;
+    }
+
+    .special-box h2 {
+        font-size: 26px;
+    }
+
+    .reason-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-heart {
+        font-size: 70px;
+    }
+
+    .section-title {
+        font-size: 28px;
+    }
+}
+
+@media(hover:none) {
+    * {cursor:auto;}
+    .custom-cursor {display:none;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+
+<div class="bg-image"></div>
+<div class="bg-overlay"></div>
+
+<div class="aurora one"></div>
+<div class="aurora two"></div>
+
+<canvas id="particles"></canvas>
+
+<div id="floating"></div>
+
+<div class="shooting-star" style="top:15%;left:90%;"></div>
+<div class="shooting-star" style="top:45%;left:100%;animation-delay:2s;"></div>
+
+
+<main class="container">
+
+    <!-- HEADER -->
+
+    <div class="top-tag">
+        ✦ THE LAST PAGE · A SPECIAL SURPRISE ✦
+    </div>
+
+    <h1 class="main-title">
+        A Thousand Feelings
+    </h1>
+
+    <div class="script">
+        Just For You... ♡
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="hero-heart">💙</div>
+
+    <p class="subtitle">
+
+        If you've reached this page,
+        thank you for taking a little time
+        to read everything.
+
+        <br><br>
+
+        I made this entire little world
+        because some feelings deserve
+        more than just a simple message.
+
+    </p>
+
+
+    <!-- SPECIAL MESSAGE -->
+
+    <section class="special-box">
+
+        <h2>One Last Thing I Want You To Know...</h2>
+
+        <p>
+
+            Among all the ordinary days,
+            conversations and little moments,
+            I'm grateful for the memories
+            we've created together.
+
+            <br><br>
+
+            I know love isn't just about
+            beautiful words, cute pictures
+            or happy moments.
+
+            <br><br>
+
+            It's also about understanding,
+            patience, honesty, respect
+            and being willing to work through
+            difficult moments together.
+
+            <br><br>
+
+            I cannot promise that I'll never
+            make mistakes again.
+
+            But I can promise that I want to
+            recognise them, take responsibility
+            and keep learning.
+
+            <br><br>
+
+            <strong>
+                I don't want you to feel pressured
+                to forgive me because of this website.
+                I want you to feel heard,
+                respected and genuinely loved.
+            </strong>
+
+        </p>
+
+        <div class="script">
+            You matter. Always. 💙
+        </div>
+
+    </section>
+
+
+    <!-- THREE SPECIAL REASONS -->
+
+    <section class="reasons">
+
+        <h2 class="section-title">
+            A Few Things I Never Want To Forget ✨
+        </h2>
+
+        <div class="reason-grid">
+
+            <div class="reason">
+                <div class="emoji">🌸</div>
+                <h3>Your Smile</h3>
+                <p>
+                    The little happiness in your smile
+                    is something I always appreciate.
+                </p>
+            </div>
+
+            <div class="reason">
+                <div class="emoji">🦋</div>
+                <h3>Your Presence</h3>
+                <p>
+                    The little things about you
+                    that make our moments special.
+                </p>
+            </div>
+
+            <div class="reason">
+                <div class="emoji">🌙</div>
+                <h3>Our Journey</h3>
+                <p>
+                    Every lesson, every laugh
+                    and every memory we've shared.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- INTERACTIVE SURPRISE -->
+
+    <section class="surprise">
+
+        <h2>There's A Little Surprise For You... 🎁</h2>
+
+        <p>
+            I kept one final message hidden here.<br>
+            Open it whenever you're ready.
+        </p>
+
+        <button
+            class="reveal-btn"
+            id="revealBtn"
+            onclick="revealMessage()">
+
+            OPEN YOUR LITTLE SURPRISE 💙
+
+        </button>
+
+        <div class="hidden-letter" id="hiddenLetter">
+
+            <h3>My Dearest Person... 🥹</h3>
+
+            <p>
+
+                This little website may end here,
+                but my willingness to understand you
+                shouldn't end with a webpage.
+
+                <br><br>
+
+                I hope we can talk openly,
+                understand each other's feelings
+                and find a better way forward.
+
+                <br><br>
+
+                Thank you for being part
+                of so many beautiful moments.
+
+                <br><br>
+
+                And once again...
+
+                <br><br>
+
+                <strong>
+                    I'm genuinely sorry for the ways
+                    I may have hurt you.
+                </strong>
+
+            </p>
+
+            <div class="script">
+                With love, from me to you. 💙
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FINAL ENDING -->
+
+    <section class="final-section">
+
+        <h2>
+            No matter what happens,<br>
+            your feelings will always matter.
+        </h2>
+
+        <div class="script">
+            Thank You For Everything ♡
+        </div>
+
+        <p>
+            No pressure. No expectations.<br>
+            Whenever you're ready,
+            I'd love to hear what's in your heart.
+        </p>
+
+        <button
+            class="response-btn"
+            onclick="showResponse()">
+
+            SEND A LITTLE HEART 💌
+
+        </button>
+
+        <div class="response" id="response">
+            A little blue heart, just for you! 💙
+        </div>
+
+    </section>
+
+
+    <div class="footer">
+        MADE WITH LOVE · EVERY PIXEL HAS A FEELING 💙
+    </div>
+
+</main>
+
+
+<script>
+
+/* FLOATING DECORATIONS */
+
+const floating = document.getElementById("floating");
+
+const symbols = [
+    "💙","🦋","♡","✨","💫","✦","🌙","☁️"
+];
+
+for(let i=0; i<45; i++) {
+
+    const item = document.createElement("div");
+
+    item.className = "float-item";
+
+    item.innerHTML =
+        symbols[Math.floor(Math.random()*symbols.length)];
+
+    item.style.left = Math.random()*100 + "%";
+
+    item.style.animationDuration =
+        (8 + Math.random()*15) + "s";
+
+    item.style.animationDelay =
+        Math.random()*12 + "s";
+
+    item.style.fontSize =
+        (12 + Math.random()*20) + "px";
+
+    floating.appendChild(item);
+
+}
+
+
+/* PARTICLE SYSTEM */
+
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+
+function resizeCanvas() {
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    canvas.width = window.innerWidth * dpr;
+    canvas.height = window.innerHeight * dpr;
+
+    canvas.style.width = window.innerWidth + "px";
+    canvas.style.height = window.innerHeight + "px";
+
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+
+}
+
+window.addEventListener("resize", resizeCanvas);
+
+resizeCanvas();
+
+class Particle {
+
+    constructor() {
+        this.reset();
+    }
+
+    reset() {
+        this.x = Math.random()*window.innerWidth;
+        this.y = Math.random()*window.innerHeight;
+        this.size = Math.random()*2 + .4;
+        this.speed = Math.random()*.5 + .1;
+        this.opacity = Math.random();
+        this.phase = Math.random()*Math.PI*2;
+    }
+
+    update() {
+        this.y -= this.speed;
+        this.phase += .015;
+
+        if(this.y < -5) {
+            this.y = window.innerHeight + 5;
+            this.x = Math.random()*window.innerWidth;
+        }
+    }
+
+    draw() {
+        const glow =
+            .3 + Math.abs(Math.sin(this.phase))*.7;
+
+        ctx.beginPath();
+
+        ctx.arc(
+            this.x,
+            this.y,
+            this.size,
+            0,
+            Math.PI*2
+        );
+
+        ctx.fillStyle =
+            `rgba(164,220,255,${glow*this.opacity})`;
+
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = "#76caff";
+        ctx.fill();
+        ctx.shadowBlur = 0;
+    }
+
+}
+
+for(let i=0;i<100;i++) {
+    particles.push(new Particle());
+}
+
+function animateParticles() {
+
+    ctx.clearRect(
+        0,0,
+        window.innerWidth,
+        window.innerHeight
+    );
+
+    particles.forEach(p => {
+        p.update();
+        p.draw();
+    });
+
+    requestAnimationFrame(animateParticles);
+
+}
+
+animateParticles();
+
+
+/* REVEAL FINAL LETTER */
+
+function revealMessage() {
+
+    const letter = document.getElementById("hiddenLetter");
+    const button = document.getElementById("revealBtn");
+
+    letter.style.display = "block";
+
+    button.style.display = "none";
+
+    letter.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+    burstHearts();
+
+}
+
+
+/* HEART PARTICLE BURST */
+
+function burstHearts() {
+
+    const symbols = ["💙","✨","♡","🦋"];
+
+    for(let i=0;i<25;i++) {
+
+        const heart = document.createElement("div");
+
+        heart.innerHTML =
+            symbols[Math.floor(Math.random()*symbols.length)];
+
+        heart.style.position = "fixed";
+        heart.style.left = Math.random()*100 + "vw";
+        heart.style.top = Math.random()*100 + "vh";
+        heart.style.fontSize =
+            (15+Math.random()*20) + "px";
+
+        heart.style.pointerEvents = "none";
+        heart.style.zIndex = "999";
+
+        heart.style.transition = "all 1.5s ease";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.style.transform =
+                "translateY(-120px) scale(1.8)";
+            heart.style.opacity = "0";
+        },50);
+
+        setTimeout(() => heart.remove(),1600);
+
+    }
+
+}
+
+
+/* FINAL RESPONSE */
+
+function showResponse() {
+
+    const response = document.getElementById("response");
+
+    response.style.display = "block";
+
+    burstHearts();
+
+}
+
+
+/* CUSTOM CURSOR */
+
+if(window.matchMedia("(hover: hover)").matches) {
+
+    const cursor = document.createElement("div");
+
+    cursor.className = "custom-cursor";
+
+    document.body.appendChild(cursor);
+
+    let x=0,y=0,cx=0,cy=0;
+
+    document.addEventListener("mousemove", e => {
+        x=e.clientX;
+        y=e.clientY;
+    });
+
+    function moveCursor() {
+
+        cx += (x-cx)*.2;
+        cy += (y-cy)*.2;
+
+        cursor.style.left = cx+"px";
+        cursor.style.top = cy+"px";
+
+        requestAnimationFrame(moveCursor);
+
+    }
+
+    moveCursor();
+
+    document.querySelectorAll("button").forEach(btn => {
+
+        btn.addEventListener("mouseenter", () => {
+            cursor.classList.add("hover");
+        });
+
+        btn.addEventListener("mouseleave", () => {
+            cursor.classList.remove("hover");
+        });
+
+    });
+
+}
+
+
+/* CLICK HEART EFFECT */
+
+document.addEventListener("click", e => {
+
+    if(window.matchMedia("(hover: none)").matches) return;
+
+    const heart = document.createElement("div");
+
+    heart.className = "click-heart";
+    heart.innerHTML = "💙";
+
+    heart.style.left = e.clientX + "px";
+    heart.style.top = e.clientY + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(),1000);
+
+});
+
+</script>
+
+</body>
+</html>
