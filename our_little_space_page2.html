@@ -1,228 +1,320 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#6c9cff" />
-  <title>A Little Space for Us 💙</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
-  <style>
-    :root{--ink:#17366c;--blue:#3979ed;--pale:#eaf3ff;--white:#fff}
-    *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;font-family:'DM Sans',sans-serif;color:var(--ink);background:linear-gradient(135deg,#dff0ff 0%,#a9caff 42%,#d9caff 100%);overflow-x:hidden}
-    body:before,body:after{content:"";position:fixed;border-radius:50%;filter:blur(2px);z-index:-1;opacity:.55}
-    body:before{width:370px;height:370px;background:#fff;top:-130px;left:-100px}
-    body:after{width:440px;height:440px;background:#7db7ff;right:-180px;bottom:-200px}
-    .float{position:fixed;z-index:-1;opacity:.6;animation:drift 8s ease-in-out infinite;user-select:none}
-    .f1{top:12%;left:8%;font-size:35px}.f2{top:22%;right:10%;font-size:28px;animation-delay:-2s}.f3{bottom:15%;left:13%;font-size:30px;animation-delay:-4s}.f4{bottom:22%;right:9%;font-size:38px;animation-delay:-1s}
-    @keyframes drift{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-18px) rotate(8deg)}}
-    .page{min-height:100vh;display:grid;place-items:center;padding:28px 16px}
-    .card{width:min(100%,460px);position:relative;padding:42px 38px 34px;background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.9);border-radius:30px;box-shadow:0 24px 70px rgba(39,83,160,.2);backdrop-filter:blur(16px);text-align:center}
-    .sticker{width:76px;height:76px;margin:-4px auto 17px;display:grid;place-items:center;border-radius:25px;background:linear-gradient(145deg,#d9eaff,#fff);font-size:37px;box-shadow:inset 0 2px 8px #fff,0 9px 22px #7ba8e744;transform:rotate(-7deg)}
-    .eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:800;color:#6592d9;margin:0 0 12px}
-    h1{font-family:'Pacifico',cursive;font-size:clamp(30px,7vw,40px);line-height:1.25;font-weight:400;margin:0 0 12px;color:#285bb2}
-    .intro{font-size:14px;line-height:1.75;color:#637da7;margin:0 auto 27px;max-width:320px}
-    .field{text-align:left;margin:15px 0}
-    label{display:block;font-size:12px;font-weight:800;color:#5474a8;margin:0 0 8px 5px}
-    input{width:100%;height:52px;border:1.5px solid #d8e6fb;border-radius:15px;padding:0 16px;background:rgba(255,255,255,.85);font:500 14px 'DM Sans',sans-serif;color:#244a88;outline:none;transition:.2s}
-    input:focus{border-color:#6d9ff5;box-shadow:0 0 0 4px #6d9ff522}
-    input::placeholder{color:#a1b5d4}
-    button{width:100%;height:54px;border:0;border-radius:16px;margin-top:12px;background:linear-gradient(100deg,#4387f5,#716be9);color:#fff;font:800 15px 'DM Sans',sans-serif;letter-spacing:.2px;cursor:pointer;box-shadow:0 12px 24px #557eea44;transition:transform .2s,box-shadow .2s}
-    button:hover{transform:translateY(-3px);box-shadow:0 16px 28px #557eea55}button:active{transform:scale(.98)}
-    .hint{font-size:11px;color:#8aa0c2;margin:17px 0 0}
-    .message{min-height:20px;font-size:12px;color:#d05c83;margin:9px 0 -2px}
-    .footer{font-size:11px;color:#7190bd;margin-top:25px}
-    .welcome{display:none;animation:pop .5s ease both}.welcome.show{display:block}
-    @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
-    .welcome h2{font-family:'Pacifico',cursive;font-size:30px;font-weight:400;color:#285bb2;margin:8px 0 12px}
-    .welcome p{font-size:14px;line-height:1.8;color:#637da7}
-    .tiny-heart{color:#ef83a8}
-    /* Custom blue cursor: desktop / mouse devices only */
-    @media (pointer:fine) {
-      body, body * { cursor:none !important; }
-      .cursor-orb{position:fixed;left:0;top:0;width:34px;height:34px;border:1.5px solid rgba(42,112,239,.75);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);background:rgba(115,170,255,.12);box-shadow:0 0 18px rgba(54,127,255,.35),inset 0 0 10px rgba(255,255,255,.55);transition:width .18s,height .18s,background .18s,border-color .18s;will-change:left,top}
-      .cursor-orb:after{content:"";position:absolute;width:6px;height:6px;border-radius:50%;background:#3979ed;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 0 9px #3979ed}
-      .cursor-orb.hover{width:49px;height:49px;background:rgba(87,150,255,.2);border-color:#286be0}
-      .cursor-spark{position:fixed;pointer-events:none;z-index:9998;color:#fff;font-size:13px;text-shadow:0 0 8px #3979ed;animation:sparkFade .65s ease-out forwards}
-      .cursor-heart{position:fixed;pointer-events:none;z-index:9998;font-size:16px;animation:heartPop .8s ease-out forwards;filter:drop-shadow(0 2px 5px #4b8ef477)}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Message From My Heart 💙</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+    background:
+        radial-gradient(circle at 20% 20%, #193f70, transparent 40%),
+        radial-gradient(circle at 80% 80%, #142d5b, transparent 40%),
+        linear-gradient(135deg, #07152e, #102b50, #07152e);
+    overflow-x: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 15px;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(2px 2px at 20% 30%, white, transparent),
+        radial-gradient(2px 2px at 70% 20%, #9edaff, transparent),
+        radial-gradient(2px 2px at 40% 80%, white, transparent),
+        radial-gradient(2px 2px at 90% 60%, #9edaff, transparent);
+    background-size: 180px 180px;
+    opacity: 0.55;
+    animation: stars 12s linear infinite;
+}
+
+@keyframes stars {
+    from { transform: translateY(0); }
+    to { transform: translateY(-180px); }
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 650px);
+    text-align: center;
+}
+
+.top-heart {
+    font-size: 65px;
+    filter: drop-shadow(0 0 20px #55baff);
+    animation: beat 1.5s infinite;
+}
+
+@keyframes beat {
+    50% { transform: scale(1.15); }
+}
+
+h1 {
+    margin: 15px 0;
+    color: #b8e2ff;
+    font-size: clamp(27px, 6vw, 40px);
+}
+
+.name {
+    color: #75c8ff;
+}
+
+.intro {
+    color: #c1d9ef;
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+.message-box {
+    padding: 30px 23px;
+    min-height: 170px;
+    border: 1px solid rgba(128,200,255,0.3);
+    border-radius: 22px;
+    background: rgba(255,255,255,0.07);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+#message {
+    font-size: 19px;
+    line-height: 1.8;
+    color: #e0f2ff;
+    animation: fade 0.8s ease;
+}
+
+@keyframes fade {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
     }
-    @keyframes sparkFade{0%{opacity:1;transform:translate(-50%,-50%) scale(.6) rotate(0)}100%{opacity:0;transform:translate(-50%,-25px) scale(1.5) rotate(70deg)}}
-    @keyframes heartPop{0%{opacity:1;transform:translate(-50%,-50%) scale(.5)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.35) rotate(18deg)}}
-    /* Page 2: emotional midnight-blue letter */
-    .page-two{display:none;position:relative;overflow:hidden;text-align:center;animation:pop .65s ease both}
-    .page-two.show{display:block}
-    .rain{position:absolute;inset:-30px 0 0;pointer-events:none;opacity:.48;background-image:repeating-linear-gradient(105deg,transparent 0 24px,rgba(173,211,255,.34) 25px,transparent 27px);background-size:48px 90px;animation:rainFall .7s linear infinite}
-    @keyframes rainFall{from{background-position:0 0}to{background-position:-20px 90px}}
-    .night-card{width:min(100%,560px);padding:38px 34px 32px;border-radius:30px;position:relative;overflow:hidden;color:#eaf3ff;background:linear-gradient(155deg,rgba(11,30,68,.96),rgba(25,53,105,.94));border:1px solid rgba(177,211,255,.25);box-shadow:0 25px 80px rgba(8,28,70,.32);backdrop-filter:blur(14px)}
-    .night-card:before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:#4d8ff5;filter:blur(95px);opacity:.18;top:-130px;right:-80px}
-    .night-content{position:relative;z-index:1}
-    .moon{font-size:42px;margin:0 auto 14px;filter:drop-shadow(0 0 18px #8bbaff)}
-    .night-eyebrow{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:#a9caff;font-weight:800;margin:0 0 14px}
-    .night-card h2{font-family:'Pacifico',cursive;font-size:clamp(29px,7vw,39px);font-weight:400;line-height:1.35;color:#fff;margin:0 0 18px}
-    .night-copy{font-size:14px;line-height:1.9;color:#d3e2ff;max-width:420px;margin:0 auto 22px;min-height:82px}
-    .reveal-btn{background:linear-gradient(100deg,#397de9,#7773ed);color:#fff}
-    .progress-dots{display:flex;justify-content:center;gap:7px;margin:0 0 22px}
-    .progress-dots span{width:6px;height:6px;border-radius:50%;background:#6382b8;transition:.25s}
-    .progress-dots span.active{width:20px;border-radius:8px;background:#b9d5ff;box-shadow:0 0 12px #8dbbff}
-    .apology-end{display:none;margin-top:20px;padding:20px 17px;border-radius:18px;background:rgba(190,216,255,.1);border:1px solid rgba(190,216,255,.18);animation:pop .5s ease both}
-    .apology-end.show{display:block}
-    .apology-end p{font-size:14px;line-height:1.9;color:#edf4ff;margin:0}
-    .back-link{background:transparent;border:1px solid rgba(193,216,255,.3);box-shadow:none;color:#c8dcff;margin-top:12px}
-    .back-link:hover{background:rgba(255,255,255,.08);box-shadow:none}
-    @media(max-width:420px){.card{padding:34px 24px 28px;border-radius:25px}.f1{left:3%}.f2{right:3%}.night-card{padding:32px 22px 26px;border-radius:25px}}
-    @media (pointer:coarse){.cursor-orb{display:none}}
-  </style>
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.counter {
+    margin-top: 18px;
+    font-size: 13px;
+    color: #8bbce3;
+}
+
+button {
+    padding: 14px 30px;
+    margin-top: 25px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #328edb, #79c9ff);
+    color: #062448;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 25px #4eafff;
+}
+
+.apology {
+    display: none;
+    margin-top: 35px;
+    padding: 30px 24px;
+    border: 1px solid rgba(128,200,255,0.35);
+    border-radius: 22px;
+    background: rgba(255,255,255,0.08);
+    line-height: 1.9;
+    color: #d7eaff;
+    animation: fade 1s ease;
+}
+
+.apology h2 {
+    color: #9bd7ff;
+    margin-bottom: 18px;
+}
+
+.apology p {
+    margin-bottom: 15px;
+}
+
+.signature {
+    color: #83caff;
+    font-size: 18px;
+    margin-top: 20px;
+}
+
+#continueButton {
+    display: none;
+    background: linear-gradient(135deg, #54a9ef, #a1dcff);
+    color: #082746;
+    padding: 16px 35px;
+    font-size: 16px;
+    box-shadow: 0 0 20px rgba(80,175,255,0.3);
+}
+
+</style>
 </head>
+
 <body>
-  <div class="cursor-orb" id="cursorOrb" aria-hidden="true"></div>
-  <span class="float f1">☁️</span><span class="float f2">💙</span><span class="float f3">✨</span><span class="float f4">🦋</span>
-  <main class="page">
-    <section class="card" aria-label="Welcome login">
-      <div id="loginView">
-        <div class="sticker">💌</div>
-        <p class="eyebrow">a tiny website made with love</p>
-        <h1>A Little Space<br>For Us</h1>
-        <p class="intro">Some things are easier to say when the heart gets its own little corner. This one is just for us. 💙</p>
-        <form id="loginForm">
-          <div class="field">
-            <label for="yourName">WHAT SHOULD I CALL YOU?</label>
-            <input id="yourName" type="text" placeholder="Your cute name..." autocomplete="given-name" required />
-          </div>
-          <div class="field">
-            <label for="secretWord">OUR LITTLE SECRET WORD</label>
-            <input id="secretWord" type="password" placeholder="Type any special word..." required />
-          </div>
-          <p class="message" id="error" aria-live="polite"></p>
-          <button type="submit">Open your little surprise <span aria-hidden="true">♡</span></button>
-        </form>
-        <p class="hint">No pressure. Just a little page from my heart.</p>
-      </div>
-      <div class="welcome" id="welcomeView" aria-live="polite">
-        <div class="sticker">🦋</div>
-        <p class="eyebrow">you made it!</p>
-        <h2 id="welcomeTitle">Hey, you 💙</h2>
-        <p>This little space is ready for you. There are a few things I want to tell you, one page at a time.</p>
-        <p>For now, take a tiny breath. <span class="tiny-heart">♥</span></p>
-        <button type="button" id="continueButton">Continue to my message 💙</button>
-      </div>
-      <section class="page-two" id="pageTwo" aria-live="polite">
-        <div class="rain" aria-hidden="true"></div>
-        <div class="night-card">
-          <div class="night-content">
-            <div class="moon">🌙</div>
-            <p class="night-eyebrow">a message from my heart</p>
-            <h2 id="storyTitle">Can I tell you something?</h2>
-            <div class="progress-dots" id="progressDots" aria-hidden="true">
-              <span class="active"></span><span></span><span></span><span></span><span></span><span></span>
-            </div>
-            <p class="night-copy" id="storyText">I know things haven't been okay between us, and I've been thinking about what happened.</p>
-            <button class="reveal-btn" type="button" id="nextStory">Read the next part</button>
-            <div class="apology-end" id="apologyEnd">
-              <p>Your feelings matter. Your pain matters. I'm genuinely sorry for my part in what happened. I won't ask you to forget it or rush to forgive me. I want to listen, understand, and show through my actions that I can do better. 💙</p>
-            </div>
-            <button class="back-link" type="button" id="backButton">← Back to the welcome page</button>
-          </div>
+
+<div class="stars"></div>
+
+<div class="container">
+
+    <div class="top-heart">💙</div>
+
+    <h1>A Message From My Heart</h1>
+
+    <p class="intro">
+        Hey <span class="name" id="herName">beautiful</span>...<br>
+        I have something I really want you to know.
+    </p>
+
+    <div class="message-box" id="messageBox">
+        <p id="message">
+            I know things haven't felt okay between us lately.
+        </p>
+    </div>
+
+    <p class="counter" id="counter">1 / 6</p>
+
+    <button id="nextButton" onclick="nextMessage()">
+        Read my heart 💙
+    </button>
+
+    <div class="apology" id="apology">
+
+        <h2>I'm Truly Sorry 🥺</h2>
+
+        <p>
+            I know an apology cannot undo what happened,
+            and I don't expect you to simply forget it.
+        </p>
+
+        <p>
+            I want to listen to how you feel, take responsibility
+            for my part, and show through my actions that I'm
+            willing to do better.
+        </p>
+
+        <p>
+            You matter to me, and your feelings deserve
+            patience and respect.
+        </p>
+
+        <p>
+            Take all the time you need. If and when you're ready,
+            I'd be grateful for a chance to talk and understand
+            each other better.
+        </p>
+
+        <div class="signature">
+            With all my heart, 💙
         </div>
-      </section>
-      <div class="footer">made with a little courage & lots of blue hearts <span class="tiny-heart">♥</span></div>
-    </section>
-  </main>
-  <script>
-    // Custom cursor trail and click hearts (mouse devices only).
-    const cursorOrb = document.getElementById('cursorOrb');
-    if (window.matchMedia('(pointer:fine)').matches && cursorOrb) {
-      let lastSpark = 0;
-      document.addEventListener('pointermove', (event) => {
-        cursorOrb.style.left = event.clientX + 'px';
-        cursorOrb.style.top = event.clientY + 'px';
-        const now = performance.now();
-        if (now - lastSpark > 42) {
-          lastSpark = now;
-          const spark = document.createElement('span');
-          spark.className = 'cursor-spark';
-          spark.textContent = Math.random() > .5 ? '✦' : '·';
-          spark.style.left = event.clientX + 'px';
-          spark.style.top = event.clientY + 'px';
-          document.body.appendChild(spark);
-          setTimeout(() => spark.remove(), 700);
+
+    </div>
+
+    <button id="continueButton" onclick="goNext()">
+        Continue Our Story 💙 →
+    </button>
+
+</div>
+
+<script>
+
+// Get her name from Page 1
+const savedName = sessionStorage.getItem("girlfriendName");
+
+if (savedName) {
+    document.getElementById("herName").textContent = savedName;
+}
+
+// Six emotional messages
+const messages = [
+
+    "I know things haven't felt okay between us lately.",
+
+    "I've been thinking about what happened, and about how my words or actions may have affected you.",
+
+    "I miss the little moments when we could laugh, talk, and feel close to each other.",
+
+    "I never want you to feel that your feelings are small or unimportant. They matter to me.",
+
+    "I'm not asking you to forget what happened or pretend everything is fine.",
+
+    "I just want to listen, understand, and make things better through what I do — not only what I say."
+
+];
+
+let current = 0;
+
+function nextMessage() {
+
+    const message = document.getElementById("message");
+    const counter = document.getElementById("counter");
+    const button = document.getElementById("nextButton");
+
+    if (current < messages.length - 1) {
+
+        current++;
+
+        message.style.animation = "none";
+        void message.offsetWidth;
+
+        message.textContent = messages[current];
+        message.style.animation = "fade 0.8s ease";
+
+        counter.textContent =
+            (current + 1) + " / " + messages.length;
+
+        if (current === messages.length - 1) {
+            button.textContent = "One last thing... 💙";
         }
-      });
-      document.addEventListener('pointerover', (event) => {
-        if (event.target.closest('button, input, a, label')) cursorOrb.classList.add('hover');
-        else cursorOrb.classList.remove('hover');
-      });
-      document.addEventListener('click', (event) => {
-        for (let i = 0; i < 5; i++) {
-          const heart = document.createElement('span');
-          heart.className = 'cursor-heart';
-          heart.textContent = i % 2 ? '💙' : '♡';
-          heart.style.left = event.clientX + 'px';
-          heart.style.top = event.clientY + 'px';
-          heart.style.setProperty('--dx', (Math.random() * 90 - 45) + 'px');
-          heart.style.setProperty('--dy', (Math.random() * -75 - 15) + 'px');
-          document.body.appendChild(heart);
-          setTimeout(() => heart.remove(), 850);
-        }
-      });
+
+    } else {
+
+        // Show final apology
+        document.getElementById("messageBox").style.display = "none";
+
+        counter.style.display = "none";
+
+        button.style.display = "none";
+
+        document.getElementById("apology").style.display = "block";
+
+        // Show Page 3 navigation button
+        document.getElementById("continueButton").style.display =
+            "inline-block";
+
     }
 
-    // This is a playful front-end welcome screen, not a secure account login.
-    const form = document.getElementById('loginForm');
-    form.addEventListener('submit', function(event){
-      event.preventDefault();
-      const name = document.getElementById('yourName').value.trim();
-      const secret = document.getElementById('secretWord').value.trim();
-      const error = document.getElementById('error');
-      if(!name || !secret){ error.textContent = 'Fill both little boxes first 💙'; return; }
-      document.getElementById('welcomeTitle').textContent = `Hey, ${name} 💙`;
-      document.getElementById('loginView').style.display = 'none';
-      document.getElementById('welcomeView').classList.add('show');
-    });
+}
 
-    // Gentle, click-through emotional story for Page 2.
-    const story = [
-      {title:'Can I tell you something?', text:"I know things haven't been okay between us, and I've been thinking about what happened."},
-      {title:'I've been looking back…', text:"I keep remembering the little moments we shared — the laughs, the silly talks, and the times we made each other smile."},
-      {title:'I know I may have hurt you.', text:"Whatever my intention was, I understand that my words or actions affected you. I don't want to dismiss how you felt."},
-      {title:'You deserved better from me.', text:"I should have listened more carefully and handled things with more patience. I'm sorry for the part I played in making things painful."},
-      {title:'I won't ask you to pretend.', text:"You don't have to hide your feelings, forgive me quickly, or act like everything is fine. Take the time and space you need."},
-      {title:'I want to make things right.', text:"If you're willing, I'd like to listen, understand your side, and show you through my actions that I can do better."}
-    ];
-    let storyIndex = 0;
-    const pageTwo = document.getElementById('pageTwo');
-    const welcomeView = document.getElementById('welcomeView');
-    const storyTitle = document.getElementById('storyTitle');
-    const storyText = document.getElementById('storyText');
-    const nextStory = document.getElementById('nextStory');
-    const apologyEnd = document.getElementById('apologyEnd');
-    const dots = [...document.querySelectorAll('#progressDots span')];
-    document.getElementById('continueButton').addEventListener('click', () => {
-      welcomeView.style.display = 'none';
-      pageTwo.classList.add('show');
-      window.scrollTo({top:0, behavior:'smooth'});
-    });
-    nextStory.addEventListener('click', () => {
-      if (storyIndex < story.length - 1) {
-        storyIndex++;
-        storyTitle.textContent = story[storyIndex].title;
-        storyText.textContent = story[storyIndex].text;
-        dots.forEach((dot, i) => dot.classList.toggle('active', i === storyIndex));
-        if (storyIndex === story.length - 1) {
-          nextStory.textContent = 'Read my apology';
-        }
-      } else {
-        apologyEnd.classList.add('show');
-        nextStory.style.display = 'none';
-        dots.forEach(dot => dot.classList.add('active'));
-      }
-    });
-    document.getElementById('backButton').addEventListener('click', () => {
-      pageTwo.classList.remove('show');
-      welcomeView.style.display = 'block';
-      window.scrollTo({top:0, behavior:'smooth'});
-    });
-  </script>
+// Navigate to Page 3
+function goNext() {
+    window.location.href = "page3.html";
+}
+
+</script>
+
 </body>
 </html>
