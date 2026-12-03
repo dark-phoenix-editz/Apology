@@ -131,15 +131,19 @@
     // This is a playful front-end welcome screen, not a secure account login.
     const form = document.getElementById('loginForm');
     form.addEventListener('submit', function(event){
-      event.preventDefault();
-      const name = document.getElementById('yourName').value.trim();
-      const secret = document.getElementById('secretWord').value.trim();
-      const error = document.getElementById('error');
-      if(!name || !secret){ error.textContent = 'Fill both little boxes first 💙'; return; }
-      document.getElementById('welcomeTitle').textContent = `Hey, ${name} 💙`;
-      document.getElementById('loginView').style.display = 'none';
-      document.getElementById('welcomeView').classList.add('show');
-    });
+    event.preventDefault();
+
+    const name = document.getElementById('yourName').value.trim();
+    const secret = document.getElementById('secretWord').value.trim();
+    const error = document.getElementById('error');
+
+    if(!name || !secret){
+        error.textContent = 'Fill both little boxes first 💙';
+        return;
+    }
+    sessionStorage.setItem('girlfriendName', name);
+    window.location.href = "our_little_space_page2.html";
+});
   </script>
 </body>
 </html>
