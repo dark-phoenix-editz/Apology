@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#6c9cff" />
+  <title>A Little Space for Us 💙</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#17366c;--blue:#3979ed;--pale:#eaf3ff;--white:#fff}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;font-family:'DM Sans',sans-serif;color:var(--ink);background:linear-gradient(135deg,#dff0ff 0%,#a9caff 42%,#d9caff 100%);overflow-x:hidden}
+    body:before,body:after{content:"";position:fixed;border-radius:50%;filter:blur(2px);z-index:-1;opacity:.55}
+    body:before{width:370px;height:370px;background:#fff;top:-130px;left:-100px}
+    body:after{width:440px;height:440px;background:#7db7ff;right:-180px;bottom:-200px}
+    .float{position:fixed;z-index:-1;opacity:.6;animation:drift 8s ease-in-out infinite;user-select:none}
+    .f1{top:12%;left:8%;font-size:35px}.f2{top:22%;right:10%;font-size:28px;animation-delay:-2s}.f3{bottom:15%;left:13%;font-size:30px;animation-delay:-4s}.f4{bottom:22%;right:9%;font-size:38px;animation-delay:-1s}
+    @keyframes drift{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-18px) rotate(8deg)}}
+    .page{min-height:100vh;display:grid;place-items:center;padding:28px 16px}
+    .card{width:min(100%,460px);position:relative;padding:42px 38px 34px;background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.9);border-radius:30px;box-shadow:0 24px 70px rgba(39,83,160,.2);backdrop-filter:blur(16px);text-align:center}
+    .sticker{width:76px;height:76px;margin:-4px auto 17px;display:grid;place-items:center;border-radius:25px;background:linear-gradient(145deg,#d9eaff,#fff);font-size:37px;box-shadow:inset 0 2px 8px #fff,0 9px 22px #7ba8e744;transform:rotate(-7deg)}
+    .eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:800;color:#6592d9;margin:0 0 12px}
+    h1{font-family:'Pacifico',cursive;font-size:clamp(30px,7vw,40px);line-height:1.25;font-weight:400;margin:0 0 12px;color:#285bb2}
+    .intro{font-size:14px;line-height:1.75;color:#637da7;margin:0 auto 27px;max-width:320px}
+    .field{text-align:left;margin:15px 0}
+    label{display:block;font-size:12px;font-weight:800;color:#5474a8;margin:0 0 8px 5px}
+    input{width:100%;height:52px;border:1.5px solid #d8e6fb;border-radius:15px;padding:0 16px;background:rgba(255,255,255,.85);font:500 14px 'DM Sans',sans-serif;color:#244a88;outline:none;transition:.2s}
+    input:focus{border-color:#6d9ff5;box-shadow:0 0 0 4px #6d9ff522}
+    input::placeholder{color:#a1b5d4}
+    button{width:100%;height:54px;border:0;border-radius:16px;margin-top:12px;background:linear-gradient(100deg,#4387f5,#716be9);color:#fff;font:800 15px 'DM Sans',sans-serif;letter-spacing:.2px;cursor:pointer;box-shadow:0 12px 24px #557eea44;transition:transform .2s,box-shadow .2s}
+    button:hover{transform:translateY(-3px);box-shadow:0 16px 28px #557eea55}button:active{transform:scale(.98)}
+    .hint{font-size:11px;color:#8aa0c2;margin:17px 0 0}
+    .message{min-height:20px;font-size:12px;color:#d05c83;margin:9px 0 -2px}
+    .footer{font-size:11px;color:#7190bd;margin-top:25px}
+    .welcome{display:none;animation:pop .5s ease both}.welcome.show{display:block}
+    @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+    .welcome h2{font-family:'Pacifico',cursive;font-size:30px;font-weight:400;color:#285bb2;margin:8px 0 12px}
+    .welcome p{font-size:14px;line-height:1.8;color:#637da7}
+    .tiny-heart{color:#ef83a8}
+    @media(max-width:420px){.card{padding:34px 24px 28px;border-radius:25px}.f1{left:3%}.f2{right:3%}}
+  </style>
+</head>
+<body>
+  <span class="float f1">☁️</span><span class="float f2">💙</span><span class="float f3">✨</span><span class="float f4">🦋</span>
+  <main class="page">
+    <section class="card" aria-label="Welcome login">
+      <div id="loginView">
+        <div class="sticker">💌</div>
+        <p class="eyebrow">a tiny website made with love</p>
+        <h1>A Little Space<br>For Us</h1>
+        <p class="intro">Some things are easier to say when the heart gets its own little corner. This one is just for us. 💙</p>
+        <form id="loginForm">
+          <div class="field">
+            <label for="yourName">WHAT SHOULD I CALL YOU?</label>
+            <input id="yourName" type="text" placeholder="Your cute name..." autocomplete="given-name" required />
+          </div>
+          <div class="field">
+            <label for="secretWord">OUR LITTLE SECRET WORD</label>
+            <input id="secretWord" type="password" placeholder="Type any special word..." required />
+          </div>
+          <p class="message" id="error" aria-live="polite"></p>
+          <button type="submit">Open your little surprise <span aria-hidden="true">♡</span></button>
+        </form>
+        <p class="hint">No pressure. Just a little page from my heart.</p>
+      </div>
+      <div class="welcome" id="welcomeView" aria-live="polite">
+        <div class="sticker">🦋</div>
+        <p class="eyebrow">you made it!</p>
+        <h2 id="welcomeTitle">Hey, you 💙</h2>
+        <p>This little space is ready for you. There are a few things I want to tell you, one page at a time.</p>
+        <p>For now, take a tiny breath. <span class="tiny-heart">♥</span></p>
+        <button type="button" onclick="location.reload()">Back to the beginning ↺</button>
+      </div>
+      <div class="footer">made with a little courage & lots of blue hearts <span class="tiny-heart">♥</span></div>
+    </section>
+  </main>
+  <script>
+    // This is a playful front-end welcome screen, not a secure account login.
+    const form = document.getElementById('loginForm');
+    form.addEventListener('submit', function(event){
+      event.preventDefault();
+      const name = document.getElementById('yourName').value.trim();
+      const secret = document.getElementById('secretWord').value.trim();
+      const error = document.getElementById('error');
+      if(!name || !secret){ error.textContent = 'Fill both little boxes first 💙'; return; }
+      document.getElementById('welcomeTitle').textContent = `Hey, ${name} 💙`;
+      document.getElementById('loginView').style.display = 'none';
+      document.getElementById('welcomeView').classList.add('show');
+    });
+  </script>
+</body>
+</html>
