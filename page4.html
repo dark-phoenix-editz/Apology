@@ -1,0 +1,741 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Heartfelt Apology 💙</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    cursor: none;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    background: #03132e;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND IMAGE */
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+
+    background:
+      url("https://images.unsplash.com/photo-1475274047050-1d0c0975c63e?auto=format&fit=crop&w=2000&q=85")
+      center center / cover no-repeat;
+
+    transform: scale(1.05);
+    animation: slowZoom 25s ease-in-out infinite alternate;
+}
+
+@keyframes slowZoom {
+    from {transform: scale(1.05);}
+    to {transform: scale(1.18);}
+}
+
+/* DARK BLUE OVERLAY */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+      linear-gradient(
+        180deg,
+        rgba(2,12,35,.55),
+        rgba(3,20,52,.82),
+        rgba(1,10,28,.94)
+      );
+}
+
+/* DECORATION */
+
+#decorations {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.floating {
+    position: absolute;
+    bottom: -60px;
+    animation: floatUp linear infinite;
+    opacity: .75;
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(0) rotate(0deg);
+    }
+    to {
+        transform: translateY(-120vh) rotate(360deg);
+    }
+}
+
+.star {
+    position: absolute;
+    color: #d9f4ff;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from {
+        opacity: .2;
+        transform: scale(.6);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.5);
+        text-shadow: 0 0 15px #8cddff;
+    }
+}
+
+/* CONTENT */
+
+.wrapper {
+    width: 100%;
+    max-width: 850px;
+    padding: 75px 22px;
+    margin: auto;
+    position: relative;
+    z-index: 3;
+}
+
+/* HEADER */
+
+.tag {
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 6px;
+    color: #a9dcff;
+    margin-bottom: 28px;
+}
+
+.title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 7vw, 72px);
+    text-align: center;
+    line-height: 1.2;
+
+    background: linear-gradient(
+        90deg,
+        #ffffff,
+        #9ddfff,
+        #ffffff
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+
+    text-shadow: 0 0 35px rgba(105,195,255,.2);
+}
+
+.script {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(38px, 6vw, 58px);
+    text-align: center;
+    color: #94dcff;
+    margin-top: 10px;
+    text-shadow: 0 0 25px #54baff;
+}
+
+.line {
+    width: 110px;
+    height: 2px;
+    margin: 30px auto;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #9cddff,
+        transparent
+    );
+}
+
+/* HEART */
+
+.big-heart {
+    text-align: center;
+    font-size: 55px;
+    margin: 35px 0;
+    animation: heartbeat 2s infinite;
+    filter: drop-shadow(0 0 20px #59bfff);
+}
+
+@keyframes heartbeat {
+    0%,100% {transform: scale(1);}
+    50% {transform: scale(1.18);}
+}
+
+/* APOLOGY CARD */
+
+.apology-card {
+    padding: 48px 40px;
+    border-radius: 30px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,.14),
+        rgba(56,140,210,.07)
+    );
+
+    border: 1px solid rgba(181,228,255,.3);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 20px 70px rgba(0,0,0,.3),
+        inset 0 0 35px rgba(139,211,255,.05);
+
+    animation: reveal 1.5s ease;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(45px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    text-align: center;
+    color: #c4ecff;
+    margin-bottom: 30px;
+}
+
+.message {
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 2.3;
+    text-align: center;
+    color: #e3f3ff;
+}
+
+.message p {
+    margin-bottom: 20px;
+}
+
+.message strong {
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.special {
+    font-family: 'Dancing Script', cursive;
+    font-size: 34px;
+    color: #a6e3ff;
+    text-align: center;
+    margin-top: 28px;
+}
+
+/* PROMISE CARDS */
+
+.promise-section {
+    margin-top: 65px;
+}
+
+.promise-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    text-align: center;
+    margin-bottom: 30px;
+    color: #c5ebff;
+}
+
+.promise-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 20px;
+}
+
+.promise {
+    text-align: center;
+    padding: 25px 18px;
+    border-radius: 20px;
+    background: rgba(111,184,255,.10);
+    border: 1px solid rgba(175,223,255,.22);
+    backdrop-filter: blur(10px);
+    transition: .4s;
+}
+
+.promise:hover {
+    transform: translateY(-8px);
+    background: rgba(111,184,255,.2);
+    box-shadow: 0 10px 35px #399cdb44;
+}
+
+.promise .icon {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.promise h3 {
+    font-family: 'Playfair Display', serif;
+    color: #aee5ff;
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.promise p {
+    font-size: 12px;
+    color: #d4edff;
+    line-height: 1.9;
+}
+
+/* ENDING */
+
+.ending {
+    text-align: center;
+    margin-top: 75px;
+}
+
+.ending h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px,5vw,38px);
+    line-height: 1.6;
+    color: #e4f6ff;
+}
+
+.ending p {
+    margin-top: 20px;
+    color: #b8dfff;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.next-btn {
+    margin-top: 35px;
+    padding: 17px 35px;
+    border: 1px solid #d6f1ff;
+    border-radius: 50px;
+    background: linear-gradient(
+        90deg,
+        #d9f3ff,
+        #8bd6ff
+    );
+    color: #103a64;
+    font-size: 13px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: .4s;
+    box-shadow: 0 0 30px #51bfff55;
+}
+
+.next-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 45px #55caff;
+}
+
+.footer {
+    margin-top: 55px;
+    text-align: center;
+    font-size: 11px;
+    color: #a3cde8;
+    letter-spacing: 3px;
+}
+
+/* CUSTOM CURSOR */
+
+.custom-cursor {
+    width: 18px;
+    height: 18px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    border-radius: 50%;
+    border: 3px solid #83d8ff;
+    background: white;
+    box-shadow:
+        0 0 12px #65caff,
+        0 0 25px #65caff;
+    pointer-events: none;
+    z-index: 99999;
+    transform: translate(-50%,-50%);
+}
+
+.cursor-heart {
+    position: fixed;
+    pointer-events: none;
+    z-index: 99998;
+    animation: heartPop 1s forwards;
+}
+
+@keyframes heartPop {
+    from {
+        opacity: 1;
+        transform: translateY(0) scale(.5);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-50px) scale(1.5);
+    }
+}
+
+/* MOBILE */
+
+@media(max-width:600px) {
+
+    .wrapper {
+        padding: 55px 17px;
+    }
+
+    .apology-card {
+        padding: 35px 22px;
+    }
+
+    .card-heading {
+        font-size: 26px;
+    }
+
+    .promise-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .message {
+        font-size: 13px;
+    }
+
+    .tag {
+        letter-spacing: 3px;
+    }
+}
+
+@media(hover:none) {
+    * {cursor:auto;}
+    .custom-cursor {display:none;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<div class="overlay"></div>
+<div id="decorations"></div>
+
+<main class="wrapper">
+
+    <div class="tag">
+        ✦ SOMETHING FROM MY HEART ✦
+    </div>
+
+    <h1 class="title">
+        My Heartfelt
+    </h1>
+
+    <div class="script">
+        Apology...
+    </div>
+
+    <div class="line"></div>
+
+    <div class="big-heart">💙</div>
+
+    <!-- APOLOGY MESSAGE -->
+
+    <section class="apology-card">
+
+        <h2 class="card-heading">
+            Dear My Favourite Person...
+        </h2>
+
+        <div class="message">
+
+            <p>
+                I don't know where to begin,
+                because there are so many things
+                I wish I had said differently.
+            </p>
+
+            <p>
+                First of all,
+                <strong>I'm genuinely sorry.</strong>
+            </p>
+
+            <p>
+                I know that maybe my words,
+                my behaviour or my actions
+                have hurt you.
+            </p>
+
+            <p>
+                I don't want to make excuses
+                or turn this into an argument
+                about who was right or wrong.
+            </p>
+
+            <p>
+                I want to understand your side.
+                I want to listen without interrupting.
+                And I want to acknowledge the feelings
+                I may have overlooked.
+            </p>
+
+            <p>
+                You are a person with your own
+                feelings, expectations and dreams.
+                You deserve to be treated with care
+                and respect, even during difficult moments.
+            </p>
+
+            <p>
+                I cannot change what already happened.
+                But I can take responsibility for my part
+                and work on becoming better.
+            </p>
+
+            <p>
+                <strong>
+                    I'm not expecting one apology
+                    to fix everything.
+                </strong>
+                I hope my actions can slowly show
+                you how sincere these words are.
+            </p>
+
+            <p>
+                If you're ready, I would love
+                to hear what you felt too.
+                I want us to understand each other,
+                not win against each other.
+            </p>
+
+        </div>
+
+        <div class="special">
+            I'm truly sorry... 💙
+        </div>
+
+    </section>
+
+
+    <!-- PROMISES -->
+
+    <section class="promise-section">
+
+        <h2 class="promise-title">
+            What I Want To Do Better ✨
+        </h2>
+
+        <div class="promise-grid">
+
+            <div class="promise">
+                <div class="icon">👂</div>
+                <h3>Listen Better</h3>
+                <p>
+                    Listen to your feelings
+                    instead of rushing to defend myself.
+                </p>
+            </div>
+
+            <div class="promise">
+                <div class="icon">🤍</div>
+                <h3>Understand More</h3>
+                <p>
+                    Try to understand your perspective
+                    even when we disagree.
+                </p>
+            </div>
+
+            <div class="promise">
+                <div class="icon">🌷</div>
+                <h3>Respect Always</h3>
+                <p>
+                    Treat your feelings with
+                    patience and respect.
+                </p>
+            </div>
+
+            <div class="promise">
+                <div class="icon">🦋</div>
+                <h3>Show Through Actions</h3>
+                <p>
+                    Let my actions show the changes
+                    I genuinely want to make.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ENDING -->
+
+    <section class="ending">
+
+        <h2>
+            I don't want to just say sorry...<br>
+            I want to do better. 💙
+        </h2>
+
+        <p>
+            Take your time. Your feelings matter.<br>
+            There's no pressure to move forward
+            before you're ready.
+        </p>
+
+        <button
+            class="next-btn"
+            onclick="location.href='page5.html'">
+
+            THERE'S SOMETHING MORE ♡ →
+
+        </button>
+
+    </section>
+
+    <div class="footer">
+        MADE WITH SINCERITY · JUST FOR YOU
+    </div>
+
+</main>
+
+
+<script>
+
+/* FLOATING DECORATIONS */
+
+const decorations =
+    document.getElementById("decorations");
+
+const symbols = [
+    "💙", "🦋", "♡", "✨", "✦", "💫", "☁️"
+];
+
+for(let i = 0; i < 40; i++) {
+
+    const item = document.createElement("div");
+
+    item.className = "floating";
+
+    item.innerHTML =
+        symbols[Math.floor(Math.random() * symbols.length)];
+
+    item.style.left = Math.random() * 100 + "%";
+
+    item.style.animationDuration =
+        (8 + Math.random() * 12) + "s";
+
+    item.style.animationDelay =
+        Math.random() * 10 + "s";
+
+    item.style.fontSize =
+        (12 + Math.random() * 20) + "px";
+
+    decorations.appendChild(item);
+
+}
+
+
+/* TWINKLING STARS */
+
+for(let i = 0; i < 35; i++) {
+
+    const star = document.createElement("div");
+
+    star.className = "star";
+
+    star.innerHTML = "✦";
+
+    star.style.left = Math.random() * 100 + "%";
+
+    star.style.top = Math.random() * 100 + "%";
+
+    star.style.animationDelay =
+        Math.random() * 3 + "s";
+
+    decorations.appendChild(star);
+
+}
+
+
+/* SMOOTH CURSOR */
+
+if(window.matchMedia("(hover: hover)").matches) {
+
+    const cursor = document.createElement("div");
+
+    cursor.className = "custom-cursor";
+
+    document.body.appendChild(cursor);
+
+    let x = 0, y = 0, cx = 0, cy = 0;
+
+    document.addEventListener("mousemove", e => {
+        x = e.clientX;
+        y = e.clientY;
+    });
+
+    function animateCursor() {
+
+        cx += (x - cx) * .2;
+        cy += (y - cy) * .2;
+
+        cursor.style.left = cx + "px";
+        cursor.style.top = cy + "px";
+
+        requestAnimationFrame(animateCursor);
+
+    }
+
+    animateCursor();
+
+}
+
+
+/* CLICK HEART EFFECT */
+
+document.addEventListener("click", e => {
+
+    if(window.matchMedia("(hover: none)").matches) return;
+
+    const heart = document.createElement("div");
+
+    heart.className = "cursor-heart";
+
+    heart.innerHTML = "💙";
+
+    heart.style.left = e.clientX + "px";
+
+    heart.style.top = e.clientY + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 1000);
+
+});
+
+</script>
+
+</body>
+</html>
