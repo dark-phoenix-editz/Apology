@@ -39,10 +39,23 @@
     .welcome h2{font-family:'Pacifico',cursive;font-size:30px;font-weight:400;color:#285bb2;margin:8px 0 12px}
     .welcome p{font-size:14px;line-height:1.8;color:#637da7}
     .tiny-heart{color:#ef83a8}
+    /* Custom blue cursor: desktop / mouse devices only */
+    @media (pointer:fine) {
+      body, body * { cursor:none !important; }
+      .cursor-orb{position:fixed;left:0;top:0;width:34px;height:34px;border:1.5px solid rgba(42,112,239,.75);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);background:rgba(115,170,255,.12);box-shadow:0 0 18px rgba(54,127,255,.35),inset 0 0 10px rgba(255,255,255,.55);transition:width .18s,height .18s,background .18s,border-color .18s;will-change:left,top}
+      .cursor-orb:after{content:"";position:absolute;width:6px;height:6px;border-radius:50%;background:#3979ed;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 0 9px #3979ed}
+      .cursor-orb.hover{width:49px;height:49px;background:rgba(87,150,255,.2);border-color:#286be0}
+      .cursor-spark{position:fixed;pointer-events:none;z-index:9998;color:#fff;font-size:13px;text-shadow:0 0 8px #3979ed;animation:sparkFade .65s ease-out forwards}
+      .cursor-heart{position:fixed;pointer-events:none;z-index:9998;font-size:16px;animation:heartPop .8s ease-out forwards;filter:drop-shadow(0 2px 5px #4b8ef477)}
+    }
+    @keyframes sparkFade{0%{opacity:1;transform:translate(-50%,-50%) scale(.6) rotate(0)}100%{opacity:0;transform:translate(-50%,-25px) scale(1.5) rotate(70deg)}}
+    @keyframes heartPop{0%{opacity:1;transform:translate(-50%,-50%) scale(.5)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.35) rotate(18deg)}}
     @media(max-width:420px){.card{padding:34px 24px 28px;border-radius:25px}.f1{left:3%}.f2{right:3%}}
+    @media (pointer:coarse){.cursor-orb{display:none}}
   </style>
 </head>
 <body>
+  <div class="cursor-orb" id="cursorOrb" aria-hidden="true"></div>
   <span class="float f1">☁️</span><span class="float f2">💙</span><span class="float f3">✨</span><span class="float f4">🦋</span>
   <main class="page">
     <section class="card" aria-label="Welcome login">
@@ -77,6 +90,44 @@
     </section>
   </main>
   <script>
+    // Custom cursor trail and click hearts (mouse devices only).
+    const cursorOrb = document.getElementById('cursorOrb');
+    if (window.matchMedia('(pointer:fine)').matches && cursorOrb) {
+      let lastSpark = 0;
+      document.addEventListener('pointermove', (event) => {
+        cursorOrb.style.left = event.clientX + 'px';
+        cursorOrb.style.top = event.clientY + 'px';
+        const now = performance.now();
+        if (now - lastSpark > 42) {
+          lastSpark = now;
+          const spark = document.createElement('span');
+          spark.className = 'cursor-spark';
+          spark.textContent = Math.random() > .5 ? '✦' : '·';
+          spark.style.left = event.clientX + 'px';
+          spark.style.top = event.clientY + 'px';
+          document.body.appendChild(spark);
+          setTimeout(() => spark.remove(), 700);
+        }
+      });
+      document.addEventListener('pointerover', (event) => {
+        if (event.target.closest('button, input, a, label')) cursorOrb.classList.add('hover');
+        else cursorOrb.classList.remove('hover');
+      });
+      document.addEventListener('click', (event) => {
+        for (let i = 0; i < 5; i++) {
+          const heart = document.createElement('span');
+          heart.className = 'cursor-heart';
+          heart.textContent = i % 2 ? '💙' : '♡';
+          heart.style.left = event.clientX + 'px';
+          heart.style.top = event.clientY + 'px';
+          heart.style.setProperty('--dx', (Math.random() * 90 - 45) + 'px');
+          heart.style.setProperty('--dy', (Math.random() * -75 - 15) + 'px');
+          document.body.appendChild(heart);
+          setTimeout(() => heart.remove(), 850);
+        }
+      });
+    }
+
     // This is a playful front-end welcome screen, not a secure account login.
     const form = document.getElementById('loginForm');
     form.addEventListener('submit', function(event){
